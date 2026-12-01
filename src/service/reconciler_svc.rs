@@ -5,7 +5,7 @@ use std::sync::Arc;
 use anyhow::Result;
 use k8s_openapi::{api::core::v1::{Container, Pod, PodSpec}, apimachinery::pkg::apis::meta::v1::OwnerReference};
 use k8s_openapi::api::core::v1::{EnvVar, Service, ServicePort, ServiceSpec};
-use k8s_openapi::chrono::Utc;
+use chrono::Utc;
 use kube::{api::{Api, ObjectMeta, Patch, PatchParams, Resource}, ResourceExt, runtime::{
     controller::Action,
     finalizer::{Event as Finalizer, finalizer},
@@ -13,7 +13,6 @@ use kube::{api::{Api, ObjectMeta, Patch, PatchParams, Resource}, ResourceExt, ru
 use kube::api::{DeleteParams, ListParams};
 use kube::core::PartialObjectMetaExt;
 use rand::prelude::IteratorRandom;
-use rand::random;
 use regex::Regex;
 use serde_json::json;
 use tokio::time::Duration;
@@ -336,7 +335,7 @@ impl MegaphoneReconciler {
                     VirtualAgentModeDto::Master |
                     VirtualAgentModeDto::Replica => {
                         if agent.channels_count > 0 {
-                            let pipe_url = pipe_urls.iter().choose(&mut rand::thread_rng()).expect("Error selecting url");
+                            let pipe_url = pipe_urls.iter().choose(&mut rand::rng()).expect("Error selecting url");
                             let out = megactl.pipe_agent(pod_name, &agent.name, pipe_url).await;
                             match out {
                                 Ok(_) => log::info!("Agent {} piped to {pipe_url}", agent.name),
@@ -490,7 +489,7 @@ impl MegaphoneReconciler {
 
         if total_pods_count < self.megaphone.spec.replicas {
             for _i in 0..self.megaphone.spec.replicas - total_pods_count {
-                let megaphone_pod = self.create_pod(random());
+                let megaphone_pod = self.create_pod(rand::random_range(usize::MIN..=usize::MAX));
 
                 let res = pods_api
                     .patch(

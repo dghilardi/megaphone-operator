@@ -1,4 +1,4 @@
-FROM rust:1.76-bookworm as build
+FROM rust:1.99.1-bookworm as build
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ ENV PROTOC=/opt/protobuf/bin/protoc
 COPY Cargo.toml Cargo.lock /app/
 COPY src /app/src
 
-RUN cargo build --release
+RUN cargo build --release --locked
 
 FROM debian:bookworm-slim as dist
 

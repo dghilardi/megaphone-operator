@@ -104,6 +104,7 @@ impl From<ResourcesSpec> for ResourceRequirements {
                 .flat_map(|(k, maybe_v)| maybe_v.map(|v| (k, v)))
                 .collect()
             ),
+            claims: None,
         }
     }
 }

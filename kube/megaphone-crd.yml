@@ -5,15 +5,12 @@ metadata:
 spec:
   group: d71.dev
   names:
-    categories: []
     kind: Megaphone
     plural: megaphones
-    shortNames: []
     singular: megaphone
   scope: Namespaced
   versions:
-  - additionalPrinterColumns: []
-    name: v1
+  - name: v1
     schema:
       openAPIV3Schema:
         description: Auto-generated derived type for MegaphoneSpec via `CustomResource`

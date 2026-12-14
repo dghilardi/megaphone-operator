@@ -1,7 +1,7 @@
 # Megaphone Operator
 
 Kubernetes operator that runs a [Megaphone](https://github.com/dghilardi/megaphone) broker cluster from a `Megaphone` custom resource.
-It creates the broker pods and their services, and moves virtual agents to other brokers when pods are replaced.
+It creates the broker pods and their services, and moves virtual agents with open channels to other brokers when it replaces a pod.
 
 **[Documentation](https://dghilardi.github.io/megaphone-website/docs/#kubernetes-operator)**
 
@@ -12,8 +12,8 @@ It creates the broker pods and their services, and moves virtual agents to other
 
 ```sh
 kubectl apply -f kube/megaphone-crd.yml
-RUST_LOG=info cargo run --release --bin megaphone-operator   # uses your current kubeconfig
 kubectl apply -f kube/megaphone-demo.yml
+RUST_LOG=info cargo run --release --bin megaphone-operator   # runs in the foreground with your current kubeconfig
 ```
 
 The operator image is published as `dghila/megaphone-operator`.

@@ -1,7 +1,7 @@
 # Megaphone Operator
 
 Kubernetes operator that runs a [Megaphone](https://github.com/dghilardi/megaphone) broker cluster from a `Megaphone` custom resource.
-It creates the broker pods and their services, and moves virtual agents with open channels to other brokers when it replaces or removes a pod.
+It creates the broker pods and their services, and tries to move virtual agents with open channels to other available brokers when it replaces or removes a pod.
 
 **[Documentation](https://dghilardi.github.io/megaphone-website/docs/#kubernetes-operator)**
 

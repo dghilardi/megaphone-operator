@@ -1,4 +1,4 @@
-FROM rust:1.99.1-bookworm as build
+FROM rust:1.100.1-bookworm as build
 
 WORKDIR /app
 

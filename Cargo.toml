@@ -7,6 +7,7 @@ authors = ["Davide Ghilardi <dghila@d71.dev>"]
 description = "Kubernetes operator for megaphone project"
 keywords = [ "kubernetes", "operator", "infrastructure", "cloud" ]
 repository = "https://github.com/dghilardi/megaphone-operator"
+homepage = "https://dghilardi.github.io/megaphone-website/docs/#kubernetes-operator"
 license = "MIT"
 readme = "README.md"
 

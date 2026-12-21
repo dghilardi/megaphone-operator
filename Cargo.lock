@@ -1190,9 +1190,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "megaphone"
-version = "0.10.6"
+version = "0.10.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d562b1b9f105744702844ea92709358b3b35bc675b2f31fa76c76f672e9c7ab"
+checksum = "b68481f13e4f092cd6e19a0a5f1543bbb7cb4c42883dd3ddde1ae9e2eee60b5c"
 dependencies = [
  "anyhow",
  "chrono",

@@ -13,7 +13,7 @@ Experimental Kubernetes operator for deploying and managing [Megaphone](https://
 
 ## Quick start
 
-Install the CRD, apply the sample cluster (which runs `dghila/megaphone:0.11.4`), and start the operator locally against your current `kubeconfig`:
+Install the CRD, apply the sample cluster (which runs `dghila/megaphone:0.11.5`), and start the operator locally against your current `kubeconfig`:
 
 ```sh
 kubectl apply -f kube/megaphone-crd.yml
